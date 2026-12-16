@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 from datetime import date
 
-st.set_page_config(page_title="Genetic Height & Ideal Body Calculator", page_icon="📏")
+st.set_page_config(page_title="Genetic Height & Ideal Body Calculator", page_icon="↕️")
 
 # ---------- Tampilan: hitam-putih, card membulat ----------
 st.markdown("""
@@ -24,7 +24,8 @@ div.stButton > button:hover {background: #404040; color: #ffffff;}
 [data-testid="stMainMenuItem-print"],
 [data-testid="stMainMenuItem-recordScreencast"],
 [data-testid="stMainMenuDivider"],
-[data-testid="stMainMenuList"] ~ div {display: none;}
+[data-testid="stMainMenuList"] ~ div {
+    display: none;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -38,7 +39,6 @@ if "hasil" not in st.session_state:
 KOLOM = ["No", "Nama", "Tanggal Skrining", "Umur", "Jenis Kelamin",
          "Tinggi Badan (cm)", "Berat Badan (kg)", "Potensi Tinggi Genetik (cm)",
          "IMT", "Kategori IMT"]
-
 
 # ====================== FUNGSI ======================
 def hitung_tinggi_genetik(tinggi_ayah, tinggi_ibu, jenis_kelamin):
@@ -134,7 +134,7 @@ if st.button("Proses Skrining"):
         imt = hitung_imt(berat, tinggi)
         kategori = kategori_imt(imt)[0]
 
-        # Simpan hasil agar tetap tampil di bawah
+        # hasilnya disimpan donkkk agar tetap tampil di bawah
         st.session_state.hasil = {
             "nama": nama.strip(), "umur": umur, "jk": jk,
             "tinggi_ayah": tinggi_ayah, "tinggi_ibu": tinggi_ibu,
@@ -147,7 +147,7 @@ if st.button("Proses Skrining"):
             st.warning("Umur di bawah 18 tahun: klasifikasi IMT ini untuk dewasa, "
                        "hasilnya hanya sebagai gambaran umum.")
 
-# ====================== HASIL ======================
+# ====================== H44S1LL======================
 hasil = st.session_state.hasil
 if hasil:
     st.divider()
